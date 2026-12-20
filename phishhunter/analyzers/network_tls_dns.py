@@ -121,7 +121,7 @@ class _Response:
     elapsed_ms: int
     downloadable: bool
     location: str | None
-  refresh: str | None
+    refresh: str | None
 
 
 def _pick_headers(headers: httpx.Headers) -> dict[str, str]:
@@ -238,7 +238,7 @@ class SafeFetcher:
             buffer += chunk
         return bytes(buffer), False
 
-    def _singlee(self, client: httpx.Client, pu: ParsedURL, ip: str) -> _Response:
+    def _single(self, client: httpx.Client, pu: ParsedURL, ip: str) -> _Response:
         started = time.monotonic()
         self._head = None
         target, headers, extensions = self._request_args(pu, ip)
