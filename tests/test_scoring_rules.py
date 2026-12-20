@@ -10,8 +10,8 @@ from phishhunter.core.rules import RulesError, load_rules, parse_rules
 from phishhunter.core.scoring import compute_score
 
 
-def finding(weight: int, category: str = "domain", rule: str = "x"):
-    return make_finding(rule, "t", category, weight, "e", "w", "test")
+def finding(weight: int, category: str = "domain", rule: str = "x", analyzer: str = "test"):
+    return make_finding(rule, "t", category, weight, "e", "w", analyzer)
 
 
 def test_empty_is_low(rules):
@@ -42,6 +42,12 @@ def test_high_requires_corroboration(rules):
     assert any("corroborated" in n for n in same_category.notes)
     two_categories = compute_score([finding(50, "domain"), finding(40, "content")], rules)
     assert two_categories.verdict is Verdict.HIGH
+    independent_sources = compute_score([
+        finding(50, "domain", "a", "analyzer-a"),
+        finding(50, "domain", "b", "analyzer-b"),
+        finding(40, "domain", "c", "analyzer-c"),
+    ], rules)
+    assert independent_sources.verdict is Verdict.HIGH
 
 
 def test_critical_signal_bypasses_corroboration(rules):
