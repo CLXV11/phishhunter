@@ -157,6 +157,8 @@ class Pki:
                         .not_valid_before(now - dt.timedelta(days=30)).not_valid_after(now + dt.timedelta(days=3650))
                         .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
                         .add_extension(x509.KeyUsage(True, False, False, False, False, True, True, False, False), critical=True)
+                        .add_extension(x509.SubjectKeyIdentifier.from_public_key(self.ca_key.public_key()), critical=False)
+                        .add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(self.ca_key.public_key()), critical=False)
                         .sign(self.ca_key, hashes.SHA256()))
         self.ca_path = directory / "ca.pem"
         self.ca_path.write_bytes(self.ca_cert.public_bytes(serialization.Encoding.PEM))
@@ -173,6 +175,8 @@ class Pki:
                 .not_valid_before(now - dt.timedelta(days=age_days)).not_valid_after(now - dt.timedelta(days=age_days) + dt.timedelta(days=valid_days))
                 .add_extension(x509.SubjectAlternativeName(sans), critical=False)
                 .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+                .add_extension(x509.SubjectKeyIdentifier.from_public_key(key.public_key()), critical=False)
+                .add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(issuer_key.public_key()), critical=False)
                 .sign(issuer_key, hashes.SHA256()))
         cert_path = self.dir / f"{name}-{int(time.time() * 1e6)}.pem"
         cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM)
