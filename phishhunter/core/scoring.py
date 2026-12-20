@@ -23,7 +23,7 @@ def compute_score(findings: Sequence[Finding], rules: Rules, *, trusted: bool = 
       (`1 - prod(1 - w)`), so many weak hints add up but one weak hint never
       reaches HIGH by itself.
     * Repeated findings of the same category count with diminishing weight.
-    * HIGH needs corroboration: two signal categories, three independent strong signals, or one critical signal.
+    * HIGH needs corroboration: two signal categories, three independent analyzer sources, or one critical signal.
     * On official/allow-listed domains, minor naming heuristics are ignored.
     """
     cfg = rules.scoring
@@ -45,8 +45,11 @@ def compute_score(findings: Sequence[Finding], rules: Rules, *, trusted: bool = 
     score = round((1.0 - survive) * 100)
     categories = {f.category for f in considered if f.weight >= 10}
     critical = any(f.weight >= cfg.critical_bypass_weight for f in considered)
-    strong = {f.rule_id for f in considered if f.weight >= cfg.strong_signal_weight and f.rule_id not in cfg.not_corroborating_rules}
-    corroborated = critical or len(categories) >= cfg.high_requires_categories or len(strong) >= cfg.high_requires_strong_signals
+    strong_sources = {
+        f.analyzer for f in considered
+        if f.weight >= cfg.strong_signal_weight and f.rule_id not in cfg.not_corroborating_rules
+    }
+    corroborated = critical or len(categories) >= cfg.high_requires_categories or len(strong_sources) >= cfg.high_requires_strong_signals
     if score >= rules.thresholds.high and not corroborated:
         score = rules.thresholds.high - 1
         notes.append("Score held below HIGH: the signals are not corroborated by independent evidence.")
@@ -78,6 +81,18 @@ def recommend(result: ScanResult, rules: Rules) -> str:
         parts.append("Check the domain before signing in and keep two-factor authentication enabled.")
         if result.mode == "fast" and result.status == "ok":
             parts.append("Run deep mode (-m deep) to inspect redirects, DNS, TLS and page content.")
+    official_sites = [
+        (key, rules.brand_map[key].official_hint(count=1))
+        for key in result.impersonated_brands
+        if key in rules.brand_map
+    ]
+    official_sites = [(key, domain) for key, domain in official_sites if domain]
+    if official_sites:
+        hints = ", ".join(f"{key.title()} ({domain})" for key, domain in official_sites)
+        parts.append(
+            f"Possible brand impersonation: {hints}. Reach the service only through its official domain, "
+            "typed directly, or its official app."
+        )
     if "net.fetch.blocked" in ids:
         parts.append("This target was blocked by the SSRF safety guard; it was not contacted.")
     return " ".join(parts)
