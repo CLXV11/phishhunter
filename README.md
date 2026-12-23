@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CLXV11/NOVA/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CLXV11/NOVA/ci.yml?branch=main&label=CI&style=flat-square"></a>
-  <a href="https://github.com/CLXV11/NOVA/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CLXV11/NOVA?style=flat-square&label=release"></a>
+  <a href="https://github.com/CLXV11/phishhunter/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CLXV11/phishhunter/ci.yml?branch=main&label=CI&style=flat-square"></a>
+  <a href="https://github.com/CLXV11/phishhunter/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CLXV11/phishhunter?style=flat-square&label=release"></a>
   <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%20to%203.13-3776ab?style=flat-square">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square">
   <img alt="Lint ruff" src="https://img.shields.io/badge/lint-ruff-d7ff64?style=flat-square">
@@ -72,7 +72,7 @@ pip install .
 phishhunter doctor
 ```
 
-From GitHub without cloning: `pipx install git+https://github.com/CLXV11/NOVA.git`.
+From GitHub without cloning: `pipx install git+https://github.com/CLXV11/phishhunter.git`.
 
 ### First scans
 
