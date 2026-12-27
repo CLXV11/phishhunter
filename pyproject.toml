@@ -35,11 +35,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/CLXV11/NOVA"
-Documentation = "https://github.com/CLXV11/NOVA/tree/main/docs"
-Source = "https://github.com/CLXV11/NOVA"
-Issues = "https://github.com/CLXV11/NOVA/issues"
-Changelog = "https://github.com/CLXV11/NOVA/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/CLXV11/phishhunter"
+Documentation = "https://github.com/CLXV11/phishhunter/tree/main/docs"
+Source = "https://github.com/CLXV11/phishhunter"
+Issues = "https://github.com/CLXV11/phishhunter/issues"
+Changelog = "https://github.com/CLXV11/phishhunter/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "cryptography>=42", "ruff>=0.6", "mypy>=1.10", "pyyaml>=6"]
